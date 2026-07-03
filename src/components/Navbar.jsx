@@ -1,30 +1,8 @@
 import React from 'react'
 import { Link, NavLink } from 'react-router-dom'
-import { routers } from '../routes/routes'
+import routers from '../routes/routes'
 
 const Navbar = () => {
-    // const navLinks = [
-    //     {
-    //         navName: 'Home',
-    //         navPath: '/'
-    //     }, 
-    //     {
-    //         navName: 'About Us',
-    //         navPath: '/about-us'
-    //     },
-    //     {
-    //         navName:'Services',
-    //         navPath:'/services'
-    //     },
-    //     {
-    //         navName:'Blog',
-    //         navPath:'/blog'
-    //     },
-    //     {
-    //         navName:'Contact Us',
-    //         navePath:'/contact-us'
-    //     }
-    // ];
 
 return (
     <nav className='flex justify-between items-center px-2 py-3 bg-black text-white'>
@@ -35,27 +13,28 @@ return (
         <ul>
             <li>
                 {
+                    routers.filter((route)=>route?.showInNavbar).map((route,index)=>(
+                        <NavLink
+                            key={index}
+                            to={route?.path}
+                            className={`mx-4 font-bold text-sm hover:text-blue-400 transition-colors cursor-pointer`}
+                        >
+                        {route?.name}
+                        </NavLink>
+                    ))
+
+                    
                     // navLinks.map((navData,index)=>(
                     //     <NavLink
                     //         key={index}
-                    //         to={navData?.navPath}
+                    //         to={`navData?.navPath`}
                     //         className={`mx-4 font-bold text-sm hover:text-blue-400 transition-colors cursor-pointer`}
                     //     >
                     //         {navData?.navName}
                     //     </NavLink>
                     // ))
-
-                    routers.filter((router)=>router?.showInNavbar).map((router,index)=>(
-                        <NavLink 
-                        key={index} 
-                        to={router?.path}
-                        className={`mx-4 font-bold text-sm hover:text-blue-400 transition-colors cursor-pointer`}
-                        >{router?.name}</NavLink>
-                    ))
                 }
             </li>
-
-
             {/* <Link to='/' className='font-bold text-sm hover:text-blue-400 transition-colors cursor-pointer'>Home</Link>
             <Link to='/about-us' className='font-bold text-sm hover:text-blue-400 transition-colors cursor-pointer'>About</Link>
             <Link to='/services' className='font-bold text-sm hover:text-blue-400 transition-colors cursor-pointer'>Services</Link>

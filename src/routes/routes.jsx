@@ -1,44 +1,38 @@
-import { createBrowserRouter } from "react-router-dom";
-import MainLayout from "../layouts/MainLayout";
 import React from "react";
 
-const Home=React.lazy(()=>import('../pages/Home'));
-const AboutUs=React.lazy(()=>import('../pages/AboutUs'));
-const Services=React.lazy(()=>import('../pages/Services'));
-const Blog=React.lazy(()=>import('../pages/Blog'));
-const ContactUs=React.lazy(()=>import('../pages/ContactUs'));
-const NotFound=React.lazy(()=>import('../pages/NotFound'));
+import { Home,AboutUs,Services,Blog,ContactUs } from "../pages";
 
-export default router=createBrowserRouter([
-    {
-        path:'/',
-        element:<MainLayout/>,
-        errorElement:<NotFound/>,
-        children:[
-            {
-                index:true,
-                element:<Home/>
-            },
-            {
-                path:'/about-us',
-                element:<AboutUs/>
-            },
-            {
-                path:'/services',
-                element:<Services/>
-            },
-            {
-                path:'/blogs',
-                element:<Blog/>
-            },
-            {
-                path:'/contact-us',
-                element:<ContactUs/>
-            },
-            {
-                path:'*',
-                element:<NotFound/>
-            }
-        ]
-    }
-]);
+const routers = [
+  {
+    name: "Home",
+    path: "/",
+    element: <Home />,
+    showInNavbar: true,
+  },
+  {
+    name: "About Us",
+    path: "/about-us",
+    element: <AboutUs />,
+    showInNavbar: true,
+  },
+  {
+    name: "Services",
+    path: "/services",
+    element: <Services />,
+    showInNavbar: true,
+  },
+  {
+    name: "Blog",
+    path: "/blog",
+    element: <Blog />,
+    showInNavbar: true,
+  },
+  {
+    name: "Contact Us",
+    path: "/contact-us",
+    element: <ContactUs />,
+    showInNavbar: true,
+  },
+];
+
+export default routers;
