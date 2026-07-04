@@ -4,7 +4,7 @@ import { Outlet } from 'react-router-dom'
 
 const MainLayout = () => {
   return (
-    <div>
+    <div className='bg-gray-200 min-h-screen'>
         <Navbar/>
         <main>
             <Outlet/>
